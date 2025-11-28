@@ -765,55 +765,64 @@ button {
   padding: 0 0 16px;
 }
 
-.activity-overview-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #c9d1d9;
-  margin-bottom: 16px;
-}
-
 .activity-overview-content {
   display: flex;
   flex-direction: row;
-  align-items: center;
+  align-items: stretch;
   gap: 24px;
 }
 
-.activity-overview-chart {
-  width: 240px;
-  height: 220px;
+.activity-overview-left {
+  flex: 0 0 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: stretch;
+  padding-right: 24px;
+  border-right: 1px solid #21262d;
+  justify-content: flex-start;
 }
 
-.activity-overview-legend {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
+.activity-overview-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #c9d1d9;
+  margin: 0;
 }
 
-.legend-item {
+.activity-contribution-info {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 14px;
+  color: #8b949e;
 }
 
-.legend-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+.activity-contribution-info .contribution-icon {
+  fill: #8b949e;
   flex-shrink: 0;
 }
 
-.legend-label {
-  color: #8b949e;
-  display: flex;
-  gap: 4px;
+.activity-contribution-info a {
+  color: #58a6ff;
+  text-decoration: none;
 }
 
-.legend-label strong {
-  color: #c9d1d9;
-  font-weight: 600;
+.activity-contribution-info a:hover {
+  text-decoration: underline;
+}
+
+.activity-overview-right {
+  flex: 0 0 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.activity-overview-chart {
+  width: 100%;
+  height: 280px;
+  min-height: 280px;
 }
 
 .contribution-legend {
@@ -1195,7 +1204,21 @@ button {
     align-items: flex-start;
   }
 
+  .activity-overview-left {
+    flex: 1 1 100%;
+    width: 100%;
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .activity-overview-right {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
   .activity-overview-chart {
     width: 100%;
+    height: 240px;
+    min-height: 240px;
   }
 }

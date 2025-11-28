@@ -37,22 +37,6 @@ const ContributionChart = ({ username = 'shreeramk' }) => {
     return contributionData.total[selectedYear] || 0;
   }, [contributionData, selectedYear]);
 
-  const activityTotals = useMemo(() => {
-    if (!contributionData || !contributionData.contributions) return null;
-
-    // Calculate activity breakdown from contribution data
-    const total = contributionData.contributions.reduce((sum, day) => sum + day.count, 0);
-
-    // Simulate activity breakdown (since the API doesn't provide this)
-    // In a real app, this would come from the GitHub GraphQL API
-    return {
-      commits: Math.floor(total * 0.85),
-      pullRequests: Math.floor(total * 0.11),
-      reviews: Math.floor(total * 0.04),
-      issues: 0
-    };
-  }, [contributionData]);
-
   return (
     <section className="contribution-section-wrapper">
       <div className="contribution-card">
@@ -91,7 +75,7 @@ const ContributionChart = ({ username = 'shreeramk' }) => {
         </div>
 
         <div className="activity-overview-inline">
-          <ActivityOverview totals={activityTotals} />
+          <ActivityOverview />
         </div>
       </div>
     </section>
