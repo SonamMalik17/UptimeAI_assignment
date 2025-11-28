@@ -6,7 +6,6 @@ const ActivityOverview = () => {
   const chartInstance = useRef(null);
   const accentColor = '#39d353';
 
-  // Hardcoded values to match GitHub screenshot
   const percentValues = {
     commitsPct: 89,
     pullRequestsPct: 10,
@@ -19,7 +18,6 @@ const ActivityOverview = () => {
       return;
     }
 
-    // Initialize chart
     if (chartInstance.current) {
       chartInstance.current.dispose();
     }
@@ -123,7 +121,6 @@ const ActivityOverview = () => {
 
     chartInstance.current.setOption(option);
 
-    // Handle window resize
     const handleResize = () => {
       if (chartInstance.current) {
         chartInstance.current.resize();

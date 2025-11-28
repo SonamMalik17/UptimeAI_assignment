@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import OverviewTab from './components/OverviewTab';
@@ -8,24 +9,30 @@ import { githubService } from './services/githubService';
 import { mockDataService } from './services/mockDataService';
 import './App.css';
 
-function App() {
+function ProfileContent() {
+  const { username } = useParams();
+  const location = useLocation();
   const [user, setUser] = useState(null);
   const [repositories, setRepositories] = useState([]);
   const [allRepositories, setAllRepositories] = useState([]);
-  const [activeTab, setActiveTab] = useState('overview');
   const [loading, setLoading] = useState(true);
   const [achievements, setAchievements] = useState([]);
   const [organizations, setOrganizations] = useState([]);
 
-  useEffect(() => {
-    loadUserProfile();
-    loadMockData();
-    loadRealRepositories();
-  }, []);
+  const currentTab = location.pathname.split('/').pop() || 'overview';
 
-  const loadUserProfile = async () => {
+  useEffect(() => {
+    if (username) {
+      setLoading(true);
+      loadUserProfile(username);
+      loadMockData();
+      loadRealRepositories(username);
+    }
+  }, [username]);
+
+  const loadUserProfile = async (user) => {
     try {
-      const data = await githubService.getUserProfile('shreeramk');
+      const data = await githubService.getUserProfile(user);
       setUser(data);
       setLoading(false);
     } catch (error) {
@@ -39,15 +46,14 @@ function App() {
     setOrganizations(mockDataService.getOrganizations());
   };
 
-  const loadRealRepositories = async () => {
+  const loadRealRepositories = async (user) => {
     try {
-      const data = await githubService.getUserRepositories('shreeramk');
+      const data = await githubService.getUserRepositories(user);
       setAllRepositories(data);
-      setRepositories(data.slice(0, 6)); // Show top 6 in overview
+      setRepositories(data.slice(0, 6));
       console.log('Loaded', data.length, 'repositories');
     } catch (error) {
       console.error('Error fetching repositories:', error);
-      // Fallback to mock data if API fails
       const mockRepos = mockDataService.getPopularRepositories();
       setRepositories(mockRepos);
       setAllRepositories(mockRepos);
@@ -55,7 +61,7 @@ function App() {
   };
 
   const renderTabContent = () => {
-    switch (activeTab) {
+    switch (currentTab) {
       case 'overview':
         return <OverviewTab repositories={repositories} user={user} />;
       case 'repositories':
@@ -97,7 +103,7 @@ function App() {
           />
         );
       default:
-        return null;
+        return <OverviewTab repositories={repositories} user={user} />;
     }
   };
 
@@ -112,12 +118,24 @@ function App() {
 
   return (
     <div className="github-container">
-      <Header user={user} activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Header user={user} username={username} />
       <div className="main-content">
         <Sidebar user={user} achievements={achievements} organizations={organizations} />
         <main className="content">{renderTabContent()}</main>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Navigate to="/shreeramk" replace />} />
+        <Route path="/:username" element={<Navigate to="overview" replace />} />
+        <Route path="/:username/:tab" element={<ProfileContent />} />
+      </Routes>
+    </Router>
   );
 }
 

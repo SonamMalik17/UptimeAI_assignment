@@ -1,4 +1,3 @@
-// GitHub User Interface
 export const GitHubUserDefaults = {
   login: '',
   id: 0,
@@ -35,7 +34,6 @@ export const GitHubUserDefaults = {
   updated_at: ''
 };
 
-// Repository Interface
 export const RepositoryDefaults = {
   id: 0,
   name: '',
@@ -54,7 +52,6 @@ export const RepositoryDefaults = {
   parent: null
 };
 
-// Contribution Day Interface
 export const ContributionDayDefaults = {
   date: '',
   count: 0,

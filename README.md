@@ -68,14 +68,36 @@ The app will automatically open in your default browser.
 
 ## Usage
 
-The application automatically fetches data for the GitHub user `shreeramk`. To change the user:
+The application uses dynamic routing based on GitHub usernames.
+
+### View Any GitHub Profile
+
+Simply navigate to `/:username` to view any GitHub user's profile:
+
+- `http://localhost:3000/shreeramk` - View shreeramk's profile
+- `http://localhost:3000/torvalds` - View Linus Torvalds' profile
+- `http://localhost:3000/YOUR_USERNAME` - View your profile
+
+### URL Structure
+
+The app follows GitHub's URL pattern:
+- `/:username` - Redirects to overview tab
+- `/:username/overview` - Overview tab
+- `/:username/repositories` - Repositories tab
+- `/:username/projects` - Projects tab
+- `/:username/packages` - Packages tab
+- `/:username/stars` - Stars tab
+
+### Change Default User
+
+To change the default user when visiting `/`:
 
 1. Open `src/App.js`
-2. Find the `loadUserProfile` and `loadRealRepositories` functions
-3. Change the username parameter from `'shreeramk'` to your desired GitHub username
+2. Find the root route redirect
+3. Change `shreeramk` to your desired username
 
 ```javascript
-const data = await githubService.getUserProfile('YOUR_USERNAME');
+<Route path="/" element={<Navigate to="/YOUR_USERNAME" replace />} />
 ```
 
 ## Available Scripts
@@ -135,8 +157,33 @@ The built files will be in the `build` directory, ready for deployment.
 
 ## Deployment
 
-This app can be deployed to:
-- **Vercel**: `vercel deploy`
+### Deploy to Vercel (Recommended)
+
+This project is optimized for Vercel with the included `vercel.json` configuration.
+
+#### Quick Deploy:
+1. Push to GitHub
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin <your-repo-url>
+   git push -u origin main
+   ```
+
+2. Visit [vercel.com](https://vercel.com) and import your repository
+3. Click Deploy - Vercel will auto-detect Create React App settings
+
+#### Via Vercel CLI:
+```bash
+npm install -g vercel
+vercel login
+vercel --prod
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions.
+
+### Other Deployment Options:
 - **Netlify**: Drag and drop the `build` folder
 - **GitHub Pages**: Follow [CRA deployment guide](https://create-react-app.dev/docs/deployment)
 - **Any static hosting service**
